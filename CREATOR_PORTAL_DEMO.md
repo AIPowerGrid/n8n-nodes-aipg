@@ -21,12 +21,12 @@ an API key, an account identifier, a wallet, or a credit balance.
 
 Target duration: 3:30 to 4:30.
 
-Submission status on 2026-12-11: package `0.1.3` passed automated review and
-received manual **Changes Required** feedback for two codex metadata fields.
-The old **Awaiting Video** observation is no longer current. No replacement
-video is requested in that feedback. Keep this procedure for a later recording
-only if requested, and repin it to the exact published version before recording;
-the steps below document the historical `0.1.3` demonstration.
+Submission status on 2026-12-11: package `0.1.4` is public with provenance and
+was resubmitted after fixing the two manual-review codex findings. The portal
+confirms the team is reviewing the submission. No replacement video was
+requested. Keep this procedure for a later recording only if requested, and
+repin it to the exact published version before recording; the steps below
+document the historical `0.1.3` demonstration.
 
 1. Open **Settings -> Community nodes -> Install**.
 2. Install the exact public package

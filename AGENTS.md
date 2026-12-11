@@ -27,10 +27,10 @@ keeps Grid credentials in n8n's encrypted credential store.
 - Codex metadata must use the exact scoped package name plus the runtime node
   name and only supported n8n categories. `test/codex.test.mjs` checks source
   metadata against the built node so these review requirements cannot regress.
-- The portal's 2026-12-11 status is automated review complete, manual review
-  **Changes Required** for two codex fields. Version `0.1.4` prepares those
-  fixes but is not a published or resubmitted release until independently
-  verified through the existing Actions/provenance and portal flow.
+- Version `0.1.4` was published with provenance and resubmitted on 2026-12-11.
+  The official registry scanner passes; the portal confirms the team is
+  reviewing the submission. Manual approval and verified status remain pending.
+  `CREATOR_PORTAL_SUBMISSION.md` records the release commit and workflow.
 - `SECURITY.md` owns the release-specific upstream host-peer disposition.
   `npm run audit:release` prints the raw peer audit and rejects every unreviewed
   finding. The single unpatched Zod3 advisory is never described as fixed or

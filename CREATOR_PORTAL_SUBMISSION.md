@@ -3,8 +3,8 @@
 ## Package
 
 - npm name: `@aipowergrid/n8n-nodes-aipg`
-- current npm version: `0.1.3`
-- prepared release candidate: `0.1.4` (not published or resubmitted)
+- current npm version: `0.1.4`
+- current intake: resubmitted 2026-12-11; manual approval pending
 - canonical source: `AIPowerGrid/n8n-nodes-aipg`
 - license: MIT
 - operations: completed text, image, video, and audio generation
@@ -28,9 +28,36 @@ discovered and loaded all four operations from the package.
 
 ## Creator Portal evidence
 
-### Current manual review (2026-12-11)
+### Published and resubmitted (2026-12-11)
 
-The signed-in portal reports automated review **Complete** and manual review
+- Release PR: [#9](https://github.com/AIPowerGrid/n8n-nodes-aipg/pull/9).
+- Attested source: `65ae856b08cb2a0c57d518db613fb107435d2b82` on `main`,
+  tagged `n8n-nodes-aipg-v0.1.4`.
+- Provenance publication: [Actions run 48851162677](https://github.com/AIPowerGrid/n8n-nodes-aipg/actions/runs/48851162677),
+  successful through the existing `publish.yml` Trusted Publisher. No registry
+  token or local publish was used. npm briefly processed the accepted package
+  before the public registry exposed the version.
+- Public npm `0.1.4` reports that exact `gitHead` and a SLSA v1 provenance
+  attestation. Tarball SHA-1: `13be8894ee5b7d8237ea6fe6f8871c5cb24dfc09`;
+  20 files, 56,072 unpacked bytes.
+- Official `@n8n/scan-community-package@1.6.1` passed the public release's
+  provenance, attested source retrieval and artifact security checks. Its 11
+  nonblocking optional-field layout warnings remain; this scan does not
+  supersede the explicit unpatched host-SDK advisory in `SECURITY.md`.
+- PR and post-merge package CI and full-history secret scans passed. Node 22
+  and 24 regression suites passed: 46 tests, one opt-in live test skipped.
+  No new Grid generations or credit spending occurred.
+- After public artifact verification, the portal confirmation checkbox was
+  selected and **Resubmit package** clicked once. The result visibly said
+  **Thanks for uploading!** and **Our team is now reviewing your submission.**
+  The portal says review can take up to four weeks and newer npm versions are
+  normally detected within 24 hours. It did not request a replacement video.
+- Manual approval, verified listing and n8n endorsement are **not** claimed.
+  No email was sent.
+
+### Manual-review findings addressed (2026-12-11)
+
+Before resubmission, the signed-in portal reported automated review **Complete** and manual review
 **Changes Required**. This supersedes the August **Awaiting Video** observation.
 The reviewer found the package's API calls, security posture and README good
 overall, and requested two changes in
@@ -41,16 +68,14 @@ overall, and requested two changes in
 2. Replace the unsupported `AI` category with a supported category. The
    `0.1.4` candidate uses `Development`.
 
-The candidate checks source codex metadata against the built node and adds
+The release checks source codex metadata against the built node and adds
 regression coverage for both findings.
 It changes no API requests, credentials or generation settings. The build CLI
 and locked host peer are refreshed to compatible official versions.
 The owner approved finishing the release and resubmission on 2026-12-11.
-PR checks and publication through `publish.yml` with tag
-`n8n-nodes-aipg-v0.1.4` remain required. Verify the new public npm version and
-provenance before confirming the portal checkbox and selecting **Resubmit
-package**. Do not claim either publication or resubmission before it succeeds.
-No fresh video is requested in the current feedback, and no email has been sent.
+PR checks, provenance publication and registry verification completed before
+the portal resubmission recorded above. No fresh video was requested, and no
+email was sent.
 
 Fresh qualification initially finds five high-severity audit entries in the
 old host-peer lock. Official SDK3.5.3/node CLI1.5.5 and compatible dependencies
@@ -134,7 +159,7 @@ and the exact recording sequence and secret-handling rules are in
 
 The values below are the historical portal copy used for the submitted package.
 The portal's `AI` category is distinct from the node codex category, which must
-use n8n's supported values and is `Development` in the candidate. The Creator
+use n8n's supported values and is `Development` in `0.1.4`. The Creator
 Portal's current field names and package status remain authoritative.
 
 - **npm package:** `@aipowergrid/n8n-nodes-aipg`
@@ -164,8 +189,8 @@ confidential inference in the submission.
 
 `@aipowergrid/n8n-nodes-aipg` was submitted through
 [creators.n8n.io/nodes](https://creators.n8n.io/nodes). The earlier automated
-qualification covered the following requirements; the current manual codex
-findings above remain outstanding until the new version is published:
+qualification covered the following requirements; the manual codex findings
+were addressed in the published and resubmitted `0.1.4` release above:
 
 - scoped package name follows `@<scope>/n8n-nodes-*`
 - `n8n-community-node-package` keyword and `n8n` manifest entries are present

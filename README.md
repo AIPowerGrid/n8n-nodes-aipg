@@ -110,7 +110,7 @@ output, or account balance.
 ## Dependency security
 
 The package bundles no third-party runtime dependency code. Its declared
-`n8n-workflow` peer is provided by the n8n host. Version0.1.4 corrects discovery
+`n8n-workflow` peer is provided by the n8n host. Version 0.1.4 corrects discovery
 metadata while preserving the already qualified node runtime source.
 
 The current official host SDK still carries an **unpatched upstream Zod3
@@ -122,9 +122,12 @@ Follow n8n's host security updates independently of this node.
 
 ## Release
 
-`@aipowergrid/n8n-nodes-aipg@0.1.3` is public with npm provenance from this
-dedicated repository at commit `c90d980`. n8n's official community-package
-scanner resolves that source and passes all package security checks. Future
+`@aipowergrid/n8n-nodes-aipg@0.1.4` is public with npm provenance from this
+dedicated repository at commit `65ae856`. n8n's official community-package
+scanner resolves that source and passes its provenance and package security
+checks. The package was resubmitted to the Creator Portal on 2026-12-11 and is
+awaiting manual review, not approved or verified. The scanner result does not
+resolve the upstream host advisory documented above. Future
 versions release only through `.github/workflows/publish.yml` and this
 repository's npm OIDC Trusted Publisher. The workflow rejects a tag that does
 not exactly match `package.json`, requires the release commit to be on `main`,
