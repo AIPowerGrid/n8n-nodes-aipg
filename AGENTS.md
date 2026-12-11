@@ -24,6 +24,13 @@ keeps Grid credentials in n8n's encrypted credential store.
 - `CREATOR_PORTAL_SUBMISSION.md` owns the current provenance and verified-node
   intake checklist. A prepared checklist is not npm publication or Creator
   Portal acceptance.
+- Codex metadata must use the exact scoped package name plus the runtime node
+  name and only supported n8n categories. `test/codex.test.mjs` checks source
+  metadata against the built node so these review requirements cannot regress.
+- The portal's 2026-12-11 status is automated review complete, manual review
+  **Changes Required** for two codex fields. Version `0.1.4` prepares those
+  fixes but is not a published or resubmitted release until independently
+  verified through the existing Actions/provenance and portal flow.
 - `CREATOR_PORTAL_DEMO.md` owns the manual-review recording procedure, and
   `examples/creator-portal-review.json` is its credential-free workflow. Keep
   both pinned to the exact public package under review and free of secrets,

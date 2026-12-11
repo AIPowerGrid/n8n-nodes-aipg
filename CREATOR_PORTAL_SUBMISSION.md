@@ -4,6 +4,7 @@
 
 - npm name: `@aipowergrid/n8n-nodes-aipg`
 - current npm version: `0.1.3`
+- prepared release candidate: `0.1.4` (not published or resubmitted)
 - canonical source: `AIPowerGrid/n8n-nodes-aipg`
 - license: MIT
 - operations: completed text, image, video, and audio generation
@@ -26,6 +27,44 @@ package security checks for `0.1.3`. A clean n8n `2.36.8` instance already
 discovered and loaded all four operations from the package.
 
 ## Creator Portal evidence
+
+### Current manual review (2026-12-11)
+
+The signed-in portal reports automated review **Complete** and manual review
+**Changes Required**. This supersedes the August **Awaiting Video** observation.
+The reviewer found the package's API calls, security posture and README good
+overall, and requested two changes in
+`nodes/AiPowerGrid/AiPowerGrid.node.json`:
+
+1. Use the exact scoped node identifier
+   `@aipowergrid/n8n-nodes-aipg.aiPowerGrid` instead of the unscoped prefix.
+2. Replace the unsupported `AI` category with a supported category. The
+   `0.1.4` candidate uses `Development`.
+
+The candidate checks source codex metadata against the built node and adds
+regression coverage for both findings.
+It changes no API requests, credentials, generation settings or dependencies.
+Approval, protected-main checks and publication through `publish.yml` with tag
+`n8n-nodes-aipg-v0.1.4` remain required. Verify the new public npm version and
+provenance before confirming the portal checkbox and selecting **Resubmit
+package**. Do not claim either publication or resubmission before it succeeds.
+No fresh video is requested in the current feedback, and no email has been sent.
+
+Fresh release qualification also finds five high-severity advisories in the
+locked `n8n-workflow` peer tree (`axios`, `follow-redirects`, `zod` and affected
+parents). The package still has no direct runtime dependencies, but the existing
+`npm audit --omit=dev` CI/publication gate fails. The metadata candidate is not
+release-ready until that dependency gate is resolved. Do not suppress the audit,
+silently reclassify the peer graph, or force an incompatible Zod major solely
+to make the gate pass. No dependency or workflow changes are included here.
+
+Local candidate verification on Node22: 13 tests pass, the opt-in live test is
+skipped, and build, lint, formatting, pack dry-run and diff checks pass. No Grid
+credentials or paid requests are used. The official builder does not copy the
+codex JSON into `dist`; the regression tests therefore check its attested source
+metadata against the compiled node, rather than inventing a new build output.
+
+### Historical qualification (2026-08-30)
 
 - The official `@n8n/scan-community-package` scanner passes the public npm
   package, its GitHub provenance, the attested TypeScript source, and the
@@ -60,13 +99,14 @@ repository, where `credentials/AipgApi.credentials.ts` is at the root.
 The resubmitted `0.1.3` package passed the Creator Portal's automated review.
 On 2026-08-30 an uncut demonstration appeared to be submitted, and the
 disposable scoped Grid key used for that recording was revoked successfully.
-However, the authoritative portal status on 2026-08-30 EDT is **Awaiting
-Video**, not **Under Review**. No durable video submission is therefore claimed.
-A fresh recording must show the exact npm package, masked credential
-validation, direct text generation, and an AI-agent tool call before being
-uploaded again. This is not manual approval, Creator Portal acceptance,
-permission to publish as verified, or n8n endorsement. Do not claim acceptance
-until the portal reports **Approved For Publish**.
+The last observation on 2026-08-30 EDT was **Awaiting Video**, not **Under
+Review**; that historical record did not establish durable video submission.
+The December manual-review feedback above is now authoritative. If another
+recording is requested, it must show the exact public npm package, masked
+credential validation, direct text generation and an AI-agent tool call.
+Neither the historical qualification nor the requested metadata fixes are
+manual approval, permission to publish as verified, or n8n endorsement. Do not
+claim acceptance until the portal reports **Approved For Publish**.
 
 The credential-free reviewer workflow is
 [`examples/creator-portal-review.json`](examples/creator-portal-review.json),
@@ -87,7 +127,9 @@ and the exact recording sequence and secret-handling rules are in
 
 ## Portal field pack
 
-The values below are the copy used for the submitted package. The Creator
+The values below are the historical portal copy used for the submitted package.
+The portal's `AI` category is distinct from the node codex category, which must
+use n8n's supported values and is `Development` in the candidate. The Creator
 Portal's current field names and package status remain authoritative.
 
 - **npm package:** `@aipowergrid/n8n-nodes-aipg`
@@ -116,8 +158,9 @@ confidential inference in the submission.
 ## Portal submission
 
 `@aipowergrid/n8n-nodes-aipg` was submitted through
-[creators.n8n.io/nodes](https://creators.n8n.io/nodes). The current official
-requirements are satisfied:
+[creators.n8n.io/nodes](https://creators.n8n.io/nodes). The earlier automated
+qualification covered the following requirements; the current manual codex
+findings above remain outstanding until the new version is published:
 
 - scoped package name follows `@<scope>/n8n-nodes-*`
 - `n8n-community-node-package` keyword and `n8n` manifest entries are present

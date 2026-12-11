@@ -21,9 +21,12 @@ an API key, an account identifier, a wallet, or a credit balance.
 
 Target duration: 3:30 to 4:30.
 
-Submission status: package `0.1.3` passed automated review, but the Creator
-Portal currently reports **Awaiting Video**. A fresh recording must be uploaded
-and accepted by the portal before manual review begins.
+Submission status on 2026-12-11: package `0.1.3` passed automated review and
+received manual **Changes Required** feedback for two codex metadata fields.
+The old **Awaiting Video** observation is no longer current. No replacement
+video is requested in that feedback. Keep this procedure for a later recording
+only if requested, and repin it to the exact published version before recording;
+the steps below document the historical `0.1.3` demonstration.
 
 1. Open **Settings -> Community nodes -> Install**.
 2. Install the exact public package
@@ -46,7 +49,7 @@ and accepted by the portal before manual review begins.
    to the production-proven `qwen38-flash-next-125b-nvfp4` route because it
    emits the structured OpenAI tool call required by n8n's Tools Agent.
 8. Open the test chat and ask: `Use your tool to explain AI Power Grid in one
-   sentence.` Show the AI-agent execution calling **AI Power Grid tool** and
+sentence.` Show the AI-agent execution calling **AI Power Grid tool** and
    returning the tool result.
 9. End on the successful workflow execution and installed package version.
 

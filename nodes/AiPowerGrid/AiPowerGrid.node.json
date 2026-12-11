@@ -1,8 +1,8 @@
 {
-	"node": "n8n-nodes-aipg.aiPowerGrid",
+	"node": "@aipowergrid/n8n-nodes-aipg.aiPowerGrid",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
-	"categories": ["AI"],
+	"categories": ["Development"],
 	"resources": {
 		"credentialDocumentation": [
 			{
