@@ -1,0 +1,3 @@
+# Public SHA-256 of credentials/AipgApi.credentials.ts, not a credential.
+# Reproduce: shasum -a 256 credentials/AipgApi.credentials.ts
+b19b96940a2f1a8919b082ebffcfd9bc0f6251cb:scripts/host-peer-policy.json:generic-api-key:14
