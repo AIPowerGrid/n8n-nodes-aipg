@@ -1,6 +1,6 @@
 {
 	"name": "@aipowergrid/n8n-nodes-aipg",
-	"version": "0.1.3",
+	"version": "0.1.4",
 	"description": "AI Power Grid text, image, video, and audio generation for n8n",
 	"license": "MIT",
 	"homepage": "https://github.com/AIPowerGrid/n8n-nodes-aipg#readme",
@@ -27,6 +27,7 @@
 		"dev": "n8n-node dev",
 		"lint": "n8n-node lint",
 		"lint:fix": "n8n-node lint --fix",
+		"audit:release": "node scripts/audit-release.mjs",
 		"test": "npm run build && node --test test/*.test.mjs",
 		"test:e2e:live": "npm run build && node --test test/live.e2e.test.mjs",
 		"release": "n8n-node release",
@@ -49,7 +50,7 @@
 		]
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "0.46.0",
+		"@n8n/node-cli": "1.5.5",
 		"eslint": "9.39.4",
 		"prettier": "3.8.3",
 		"typescript": "5.9.3"

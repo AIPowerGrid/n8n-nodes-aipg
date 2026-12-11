@@ -89,12 +89,15 @@ npm ci
 npm test
 npm run lint
 npm run build
+npm run audit:release
 npm pack --dry-run
 ```
 
-A credentialed release check must exercise one bounded request in every
-operation before publication. Those checks spend account credit and are not
-part of the default test suite:
+A release that changes runtime/API behavior must exercise one bounded request
+in every changed operation before publication. A metadata-only patch whose
+runtime source hashes match an already qualified release can reuse its recorded
+live evidence; this is not a new live test. Credentialed checks spend account
+credit and are not part of the default test suite:
 
 ```bash
 AIPG_LIVE_E2E=1 npm run test:e2e:live
@@ -103,6 +106,19 @@ AIPG_LIVE_E2E=1 npm run test:e2e:live
 Use a disposable `account.read` + `inference.submit` key and revoke it after the
 run. The live test does not print the key, prompts, generated media URLs, model
 output, or account balance.
+
+## Dependency security
+
+The package bundles no third-party runtime dependency code. Its declared
+`n8n-workflow` peer is provided by the n8n host. Version0.1.4 corrects discovery
+metadata while preserving the already qualified node runtime source.
+
+The current official host SDK still carries an **unpatched upstream Zod3
+advisory**. This release does not fix or certify the security of a user's n8n
+installation. The full audit remains visible under a release-specific,
+source-frozen and expiring disposition; new findings still block publishing.
+See the [security scope and limits](https://github.com/AIPowerGrid/n8n-nodes-aipg/blob/main/SECURITY.md).
+Follow n8n's host security updates independently of this node.
 
 ## Release
 
