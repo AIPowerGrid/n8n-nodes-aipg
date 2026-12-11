@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+# Public source checksum, not a credential. Reproducible with:
+# shasum -a 256 credentials/AipgApi.credentials.ts
+[[allowlists]]
+description = "Exact public source checksum in the release policy"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^scripts/host-peer-policy\.json$''']
+regexes = ['''^53a0d984729be2dd3238a17a4f56933978317666bdde4ad237918b617e5878d6$''']
