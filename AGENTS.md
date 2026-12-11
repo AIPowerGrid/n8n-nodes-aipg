@@ -31,6 +31,11 @@ keeps Grid credentials in n8n's encrypted credential store.
   **Changes Required** for two codex fields. Version `0.1.4` prepares those
   fixes but is not a published or resubmitted release until independently
   verified through the existing Actions/provenance and portal flow.
+- `SECURITY.md` owns the release-specific upstream host-peer disposition.
+  `npm run audit:release` prints the raw peer audit and rejects every unreviewed
+  finding. The single unpatched Zod3 advisory is never described as fixed or
+  a clean host. Runtime changes, dependency changes and expiry invalidate the
+  exception; do not replace it with a broad ignore or an incompatible override.
 - `CREATOR_PORTAL_DEMO.md` owns the manual-review recording procedure, and
   `examples/creator-portal-review.json` is its credential-free workflow. Keep
   both pinned to the exact public package under review and free of secrets,
@@ -42,6 +47,7 @@ keeps Grid credentials in n8n's encrypted credential store.
 - `npm test`
 - `npm run lint`
 - `npm run build`
+- `npm run audit:release`
 - `npm pack --dry-run`
 - `AIPG_LIVE_E2E=1 npm run test:e2e:live` (explicitly authorized disposable
   key and credit spend only)
@@ -50,3 +56,7 @@ keeps Grid credentials in n8n's encrypted credential store.
   subdirectory.
 - Publish only through `.github/workflows/publish.yml` using a matching
   `n8n-nodes-aipg-vX.Y.Z` tag. Do not bypass provenance with local publishing.
+
+## Child DOX Index
+
+- [scripts/AGENTS.md](scripts/AGENTS.md) - fail-closed release audit policy.

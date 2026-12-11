@@ -43,22 +43,27 @@ overall, and requested two changes in
 
 The candidate checks source codex metadata against the built node and adds
 regression coverage for both findings.
-It changes no API requests, credentials, generation settings or dependencies.
-Approval, protected-main checks and publication through `publish.yml` with tag
+It changes no API requests, credentials or generation settings. The build CLI
+and locked host peer are refreshed to compatible official versions.
+The owner approved finishing the release and resubmission on 2026-12-11.
+PR checks and publication through `publish.yml` with tag
 `n8n-nodes-aipg-v0.1.4` remain required. Verify the new public npm version and
 provenance before confirming the portal checkbox and selecting **Resubmit
 package**. Do not claim either publication or resubmission before it succeeds.
 No fresh video is requested in the current feedback, and no email has been sent.
 
-Fresh release qualification also finds five high-severity advisories in the
-locked `n8n-workflow` peer tree (`axios`, `follow-redirects`, `zod` and affected
-parents). The package still has no direct runtime dependencies, but the existing
-`npm audit --omit=dev` CI/publication gate fails. The metadata candidate is not
-release-ready until that dependency gate is resolved. Do not suppress the audit,
-silently reclassify the peer graph, or force an incompatible Zod major solely
-to make the gate pass. No dependency or workflow changes are included here.
+Fresh qualification initially finds five high-severity audit entries in the
+old host-peer lock. Official SDK3.5.3/node CLI1.5.5 and compatible dependencies
+resolve the Axios/redirect findings. One upstream Zod3 advisory remains,
+reported against Zod and two n8n parent packages; it is not fixed. `SECURITY.md`
+records the explicit version0.1.4-only, source-frozen, expiring disposition.
+CI and publication run the actual peer audit through `npm run audit:release`;
+it prints the complete finding and fails on unreviewed changes. No advisory is
+silently hidden, no dependency is moved into development, and no incompatible
+Zod4 override or host-security claim is introduced.
 
-Local candidate verification on Node22: 13 tests pass, the opt-in live test is
+Local candidate verification covers metadata, the scoped audit policy and HTTP
+error handling against the refreshed SDK; the opt-in live test is
 skipped, and build, lint, formatting, pack dry-run and diff checks pass. No Grid
 credentials or paid requests are used. The official builder does not copy the
 codex JSON into `dist`; the regression tests therefore check its attested source

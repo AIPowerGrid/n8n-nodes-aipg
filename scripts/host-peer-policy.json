@@ -1,0 +1,22 @@
+{
+	"packageVersion": "0.1.4",
+	"reviewedAt": "2026-12-11T00:00:00Z",
+	"expiresAt": "2027-01-11T00:00:00Z",
+	"advisory": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+	"source": 1243066,
+	"reviewedSourceCommit": "c90d980ae41c138faeb4c193381ff07de56245a7",
+	"modules": {
+		"n8n-workflow": "3.5.3",
+		"@n8n/expression-runtime": "1.5.3",
+		"zod": "3.25.76"
+	},
+	"runtimeFiles": {
+		"credentials/AipgApi.credentials.ts": "53a0d984729be2dd3238a17a4f56933978317666bdde4ad237918b617e5878d6",
+		"icons/aipg-logo.dark.svg": "50f0f66ca28ab97499a0fcb3e920f2d9f082b1cc4641aeda3044eba14c3b930c",
+		"icons/aipg-logo.svg": "50f0f66ca28ab97499a0fcb3e920f2d9f082b1cc4641aeda3044eba14c3b930c",
+		"nodes/AiPowerGrid/AiPowerGrid.node.ts": "24069be47492fd2fde07fbfe228de95252272dae85248265a6f1c97a6181f57f",
+		"nodes/AiPowerGrid/contracts.ts": "85129605c85cbe52b6b54986117243c67c528d62509e0501768d73a6cd41a686",
+		"nodes/AiPowerGrid/loadOptions.ts": "2542e3606c2716189b6876d8b240402384022784725d2cad295eaf480c363439",
+		"nodes/AiPowerGrid/transport.ts": "5b7f3d90c54251d6639bf1f00475101321a9a1ac580ae836e84e9b871287ff62"
+	}
+}

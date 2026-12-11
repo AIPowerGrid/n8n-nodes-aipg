@@ -19,11 +19,10 @@ import {
 } from '../dist/nodes/AiPowerGrid/loadOptions.js';
 
 test('publishes from the dedicated repository with root credential source', async () => {
-	const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-	assert.equal(
-		packageJson.repository.url,
-		'git+https://github.com/AIPowerGrid/n8n-nodes-aipg.git',
+	const packageJson = JSON.parse(
+		await readFile(new URL('../package.json', import.meta.url), 'utf8'),
 	);
+	assert.equal(packageJson.repository.url, 'git+https://github.com/AIPowerGrid/n8n-nodes-aipg.git');
 	assert.equal(packageJson.repository.directory, undefined);
 	await access(new URL('../credentials/AipgApi.credentials.ts', import.meta.url));
 	assert.ok(packageJson.n8n.credentials.includes('dist/credentials/AipgApi.credentials.js'));
@@ -37,10 +36,7 @@ test('creator review workflow uses n8n tool wrapper for the agent connection', a
 
 	assert.equal(tool.type, '@aipowergrid/n8n-nodes-aipg.aiPowerGridTool');
 	assert.match(tool.parameters.textPrompt, /\$fromAI\('textPrompt'/);
-	assert.equal(
-		workflow.connections['AI Power Grid tool'].ai_tool[0][0].node,
-		'AIPG tool agent',
-	);
+	assert.equal(workflow.connections['AI Power Grid tool'].ai_tool[0][0].node, 'AIPG tool agent');
 });
 
 test('uses the fixed HTTPS production API', () => {
@@ -132,7 +128,11 @@ test('media pickers include only models compatible with each operation', async (
 		},
 	};
 
-	assert.deepEqual(await getImageModels.call(context), [{ name: 'Image Text', value: 'Image Text' }]);
-	assert.deepEqual(await getVideoModels.call(context), [{ name: 'Video Text', value: 'Video Text' }]);
+	assert.deepEqual(await getImageModels.call(context), [
+		{ name: 'Image Text', value: 'Image Text' },
+	]);
+	assert.deepEqual(await getVideoModels.call(context), [
+		{ name: 'Video Text', value: 'Video Text' },
+	]);
 	assert.deepEqual(await getAudioModels.call(context), [{ name: 'Music', value: 'Music' }]);
 });
